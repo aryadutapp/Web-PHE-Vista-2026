@@ -645,6 +645,12 @@ body.final .mk-tag{display:none}
 .app .flow3+.ab{margin-top:22px}
 .app .flow3 .st{padding:12px 18px}.app .flow3 .st b{font-size:21px}.app .flow3 .st span{font-size:15px}
 
+/* bab Transformasi Digital: showcase tim IT di dalam area konten */
+.slide[data-type="digital"]{padding:0}
+.dfr{position:absolute;left:0;right:0;top:calc(120px - var(--dy,0px));height:calc(850px + 2*var(--dy,0px));overflow:hidden}
+.dfr iframe{position:absolute;left:calc(50% - 960px);top:calc((850px + 2*var(--dy,0px) - 828px)/2 - 120px);width:1920px;height:1080px;border:0;background:transparent}
+.dmiss{display:none}
+
 </style>
 </head>
 <body>
@@ -765,13 +771,13 @@ const CONFIG = {
 
   /* PETA KILANG — zona di pulau. "at" = koordinat pin (x, y, tinggi) */
   zones: [
-    {id:'proses',     short:'Operasi LNG',         name:'Area Proses <strong>Train A–H</strong>',             dept:'Production',             at:[15.8,13,4.6]},
-    {id:'tangki',     short:'Tangki & Dermaga',    name:'Tangki LNG &amp; <strong>dermaga ekspor</strong>',   dept:'Production',             at:[26,11.2,4.3]},
-    {id:'lingkungan', short:'Safety',              name:'Keselamatan &amp; <strong>keamanan</strong>',         dept:'SHEQ',                           at:[5.5,24.5,14.6]},
+    {id:'proses',     short:'Operasi LNG',         name:'Area Proses <strong>Train A–H</strong>',             dept:'Technical · Corcom',             at:[15.8,13,4.6]},
+    {id:'tangki',     short:'Tangki & Dermaga',    name:'Tangki LNG &amp; <strong>dermaga ekspor</strong>',   dept:'Technical · Corcom',             at:[26,11.2,4.3]},
+    {id:'lingkungan', short:'Sustainability',      name:'Flare &amp; <strong>kawasan hijau</strong>',         dept:'SHEQ',                           at:[5.5,24.5,14.6]},
     {id:'lpg',        short:'LPG Booster & Paten', name:'Area LPG &amp; <strong>paten</strong>',              dept:'Sustainability',                 at:[24.8,24.6,4.6]},
-    {id:'kantor',     short:'Digital & AI',        name:'Kantor &amp; <strong>control room</strong>',         dept:'IT',                       at:[4,3.7,3.6]},
+    {id:'kantor',     short:'Digital & AI',        name:'Kantor &amp; <strong>control room</strong>',         dept:'BSD · IT',                       at:[4,3.7,3.6]},
     {id:'akademi',    short:'LNG Solutions',       name:'Training center &amp; <strong>LNG Academy</strong>', dept:'Sustainability',                 at:[4.1,10.7,2.4]},
-    {id:'workshop',   short:'Inovasi O&M',         name:'Workshop &amp; <strong>inovasi O&amp;M</strong>',    dept:'Production',  at:[4.4,17.1,3.2]}
+    {id:'workshop',   short:'Inovasi O&M',         name:'Workshop &amp; <strong>inovasi O&amp;M</strong>',    dept:'Technical / Production · SHEQ',  at:[4.4,17.1,3.2]}
   ],
   /* urutan tur kamera */
   tour: [
@@ -790,6 +796,10 @@ const CONFIG = {
     {icon:'tank',   title:'LNG Infrastructure',     text:'LNG filling station, cargo dock, dan receiving terminal.'},
     {icon:'cap',    title:'Training & LNG Academy', text:'Pelatihan tingkat lanjut untuk SDM LNG global.'}
   ],
+  /* SHOWCASE TRANSFORMASI DIGITAL karya tim BSD/IT — file terpisah di folder yang sama dengan halaman ini.
+     music: true = putar musik latar showcase hanya selama bab Transformasi Digital. */
+  digital: { file:'digital-showcase.html', music:true },
+
   /* PETA TRANSFORMASI DIGITAL (BSD / IT)
      status: "live" (sudah berjalan) / "dev" (dalam pengembangan) · draft:true = tampilkan label CONTOH
      shots : daftar file screenshot, mis. ["ss/flowsight-1.png"] (kosong = mockup) */
@@ -808,7 +818,7 @@ const CONFIG = {
       before:'Data tersebar di banyak sistem dan rekap laporan masih manual.', after:'Satu dashboard yang menampilkan kondisi aliran proses secara langsung.',
       benefits:['Monitoring terpusat dan real-time','Peringatan dini saat terjadi anomali','Keputusan operasi lebih cepat'],
       shots:[] },
-    { id:'evendor', name:'eVendor', cat:'scm', status:'live', hex:['eVendor'], icon:'permit',
+    { id:'evendor', name:'eVendor', cat:'scm', status:'dev', hex:['eVendor'], icon:'permit',
       tagline:'Registrasi dan pengelolaan data vendor dalam satu portal.', draft:true,
       before:'Pendaftaran vendor berbasis dokumen fisik dan verifikasi berulang.', after:'Vendor mendaftar, mengunggah dokumen, dan memantau status secara online.',
       benefits:['Pendaftaran vendor secara online','Verifikasi dokumen lebih cepat','Database vendor selalu mutakhir'],
@@ -1077,8 +1087,7 @@ const DEFS=[
   {type:'mapov', ch:1, cam:'overview', title:'Peta Kilang'},
   ...CONFIG.tour.map((t,i)=>({type:'zone', ch:1, cam:t.zone, card:t.card, k:i, title:strip(zoneById(t.zone).short)})),
   {type:'video', ch:2, vids:['onepush','leanamine'], title:'Video Inovasi'},
-  {type:'hex', ch:3, title:'Peta Transformasi Digital'},
-  ...apps.map((a,i)=>({type:'app', ch:3, a, i, title:strip(a.name)})),
+  {type:'digital', ch:3, title:'Peta Transformasi Digital'},
   {type:'t1', ch:4, title:'Open Tender Train-C & D', dark:1},
   {type:'t2', ch:4, title:'Lingkup Pekerjaan EPCC'},
   {type:'t3', ch:4, title:'Siapa yang Dapat Mendaftar'},
@@ -1110,7 +1119,7 @@ const TCARD={
     body:()=>`<div class="tc-kpis">${tK(2,'Inovasi diakui di Indonesia Patent Awards 2026')}</div>`},
   kantor:{title:'Transformasi <strong>digital</strong>',lead:'Kecerdasan buatan dan platform digital untuk pekerjaan yang lebih cepat, aman, dan tertelusur.',
     body:()=>`${tS('Highlight digitalisasi',pad(apps.length)+' inisiatif')}${apps.slice(0,4).map(a=>`<div class="tc-dig"><div class="hd">${ico(a.icon)}${a.name}<span class="tg">${CONFIG.cats[a.cat]}</span></div>${a.flow?chipsHTML(a.flow.map(f=>[f.n]),a.cat!=='ai'):''}</div>`).join('')}`,
-    go:()=>firstOf('hex'), goLabel:'Lihat peta transformasi digital'},
+    go:()=>firstOf('digital'), goLabel:'Lihat peta transformasi digital'},
   akademi:{lead:'Lima dekade pengalaman operasi kini menjadi solusi bisnis.',
     body:()=>`${tS('Layanan')}${CONFIG.services.map(v=>tI(v.title,{icon:v.icon})).join('')}`},
   workshop:{lead:'Gagasan para pekerja yang menjaga keandalan dan keselamatan kilang.',
@@ -1137,7 +1146,7 @@ const RENDER={
   kantor:()=>`<p class="d-lead">Transformasi digital Badak LNG oleh BSD / IT: kecerdasan buatan dan platform digital untuk pekerjaan yang lebih cepat, aman, dan tertelusur.</p>
     ${SUB('Peta transformasi digital',pad(apps.length)+' inisiatif')}${apps.map((a,i)=>`<div class="d-dig"><div class="hd">${ico(a.icon)}<h4>${a.name}</h4><span class="tg">${CONFIG.cats[a.cat]}</span></div><p>${a.tagline}</p>
       ${a.flow?chipsHTML(a.flow.map(f=>[f.n]),a.cat!=='ai'):''}</div>`).join('')}
-    <div class="d-acts"><button class="btn" data-go="${firstOf('hex')}">Buka peta transformasi digital ${ARR}</button></div>`,
+    <div class="d-acts"><button class="btn" data-go="${firstOf('digital')}">Buka peta transformasi digital ${ARR}</button></div>`,
   akademi:()=>`<p class="d-lead">Lima dekade pengalaman operasi kini menjadi solusi bisnis — dari commissioning hingga pelatihan kelas dunia.</p>
     ${SUB('Layanan Badak LNG Solutions')}${CONFIG.services.map(v=>ITEM(v.title,v.text,{icon:v.icon})).join('')}`,
   workshop:()=>`<p class="d-lead">Gagasan para pekerja yang menjaga keandalan, keselamatan, dan efisiensi kilang selama lima dekade.</p>
@@ -1226,6 +1235,8 @@ function slideHTML(d,i){
     return `<section ${attrs}><div class="tcard pe"><div class="tc-top"><span><span class="no">${pad(d.k+1)} / ${pad(n)}</span>&nbsp;&nbsp;${strip(z.short)}</span><span>${z.dept}</span></div>
       <div class="tc-time"><i></i></div><h2>${c.title||z.name}</h2>${c.lead?`<p class="tc-lead">${c.lead}</p>`:''}${b}
       <div class="tc-foot"><button class="btn" data-detail="${z.id}">Lihat detail ${ARR}</button>${c.go?`<button class="btn ghost" data-go="${c.go()}">${c.goLabel}</button>`:'<small>Ketuk untuk menjelajah</small>'}</div></div></section>`;}
+  case 'digital': return `<section ${attrs}><div class="dfr pe"><iframe id="dgf" src="${CONFIG.digital.file}?embed&idle=${CONFIG.idleResume}" title="Peta Transformasi Digital" allow="autoplay; fullscreen"></iframe></div>
+      <div class="dmiss"><b>Showcase digital belum ditemukan</b><span>Taruh file <code>${CONFIG.digital.file}</code> di folder yang sama dengan halaman ini.</span></div></section>`;
   case 'hex': return hexSlide(attrs);
   case 'app': return appSlide(attrs,d.a,d.i);
   case 't1': {const s=tenderState(); return `<section ${attrs}><div class="t-hero">
@@ -1503,17 +1514,35 @@ function vLeave(keep){
 let soundOK=false;
 
 /* =====================================================================
+   SHOWCASE DIGITAL (karya tim BSD/IT) — disematkan lewat iframe
+   ===================================================================== */
+const DG={ok:false,ready:false,k:0,n:1,p:0,left:0,t0:0};
+function dgPost(m){const f=$('#dgf');try{f&&f.contentWindow&&f.contentWindow.postMessage(Object.assign({bdk:1},m),'*')}catch(e){}}
+function dgEnter(){DG.ok=false;DG.k=0;DG.p=0;DG.t0=performance.now();dgPost({t:'start',music:!!CONFIG.digital.music});
+  $('#slides .slide[data-type="digital"]').classList.remove('miss')}
+addEventListener('message',e=>{const m=e.data; if(!m||!m.bdk)return; const onDg=DEFS[idx].type==='digital';
+  if(m.t==='ready'){DG.ready=true; if(onDg)dgEnter()}
+  if(!onDg)return;
+  if(m.t==='prog'){DG.ok=true;DG.k=m.k;DG.n=m.n;DG.p=m.p;DG.left=m.left}
+  if(m.t==='done'){go(idx+1,true)}
+  if(m.t==='prev'){go(idx-1)}
+  if(m.t==='touch'){hold(true)}
+});
+setTimeout(()=>{const f=$('#dgf');if(f)f.addEventListener('load',()=>{if(DEFS[idx].type==='digital')setTimeout(dgEnter,300)})},0);
+
+/* =====================================================================
    MESIN AUTO-GULIR
    ===================================================================== */
 let idx=0, elapsed=0, last=performance.now(), paused=false, holdUntil=0, wasHeld=false;
 const held=()=>performance.now()<holdUntil;
-const durOf=i=>DEFS[i].type==='video'?(CONFIG.videoSeconds>0?CONFIG.videoSeconds*1000:Infinity):CONFIG.seconds*1000;
+const durOf=i=>DEFS[i].type==='digital'?Infinity:DEFS[i].type==='video'?(CONFIG.videoSeconds>0?CONFIG.videoSeconds*1000:Infinity):CONFIG.seconds*1000;
 const spA=$('#spA'), spin=$('#spin'), spinN=$('#spinN'), SPC=2*Math.PI*26;
 function setShot(sl,k){sl.querySelectorAll('.scr').forEach((s,j)=>s.classList.toggle('on',j===k));sl.querySelectorAll('.sdots i').forEach((d,j)=>d.classList.toggle('on',j===k))}
 function go(n,auto){
   const prev=slides[idx];
   if(auto) closeDrawer();
   if(DEFS[idx].type==='video') vLeave();
+  if(DEFS[idx].type==='digital') dgPost({t:'stop'});
   prev.classList.remove('active');
   idx=(n+slides.length)%slides.length; elapsed=0;
   const d=DEFS[idx], s=slides[idx]; void s.offsetWidth; s.classList.add('active');
@@ -1522,6 +1551,7 @@ function go(n,auto){
   $$('.zl').forEach(z=>z.classList.toggle('on',false));
   if(d.type==='app') setShot(s,0);
   if(d.type==='video') vEnter(s);
+  if(d.type==='digital') dgEnter();
   countUp(s);
   segEls.forEach((g,i)=>{g.classList.toggle('on',i===idx);g.firstChild.style.transform=i<idx?'scaleX(1)':'scaleX(0)'});
   $$('.chap').forEach(c=>c.classList.toggle('on',+c.dataset.ch===d.ch));
@@ -1530,7 +1560,7 @@ function go(n,auto){
   // siapkan video berikutnya
   for(let j=1;j<=2;j++){const nd=DEFS[(idx+j)%DEFS.length];if(nd.type==='video'){vPreload(vPick(slides[(idx+j)%DEFS.length]))}}
 }
-function hold(){holdUntil=performance.now()+CONFIG.idleResume*1000;stage.classList.add('held')}
+function hold(fromChild){holdUntil=performance.now()+CONFIG.idleResume*1000;stage.classList.add('held');if(!fromChild&&DEFS[idx]&&DEFS[idx].type==='digital')dgPost({t:'hold'})}
 function release(){ // kembali ke mode auto
   if(V)V.force=null;
   stage.classList.remove('held'); closeDrawer(true);
@@ -1549,6 +1579,10 @@ function tick(now){
     else if(V.p&&V.p.el&&V.p.el.duration){const el=V.p.el; p=el.currentTime/el.duration; vleft=(el.duration-el.currentTime)*1000}
     else p=0;
     if(V&&V.state==='ended'&&!h&&!paused){go(idx+1,true);requestAnimationFrame(tick);return}
+  }
+  if(d.type==='digital'){
+    if(DG.ok){p=(DG.k+DG.p)/DG.n; vleft=DG.left}
+    else {p=0; if(now-DG.t0>10000){go(idx+1,true);requestAnimationFrame(tick);return}} // file showcase tidak ada → lewati
   }
   segEls[idx].firstChild.style.transform=`scaleX(${p})`;
   const tt=s.querySelector('.tc-time i'); if(tt) tt.style.transform=`scaleX(${p})`;
@@ -1617,8 +1651,8 @@ stage.addEventListener('click',e=>{
   const zb=t.closest('[data-zone]'); if(zb){openZone(zb.dataset.zone);return}
   const g=t.closest('[data-go]'); if(g){closeDrawer();go(+g.dataset.go);return}
   if(t.closest('#spin')){paused=!paused;return}
-  if(t.closest('#prev')){go(idx-1);return}
-  if(t.closest('#next')){go(idx+1);return}
+  if(t.closest('#prev')){DEFS[idx].type==='digital'?dgPost({t:'step',d:-1}):go(idx-1);return}
+  if(t.closest('#next')){DEFS[idx].type==='digital'?dgPost({t:'step',d:1}):go(idx+1);return}
 });
 document.addEventListener('keydown',e=>{
   const k=e.key.toLowerCase(); soundOK=true;
@@ -1628,8 +1662,8 @@ document.addEventListener('keydown',e=>{
   if(k==='m'&&V&&V.p){V.p.el.muted=!V.p.el.muted;V.slide.classList.toggle('muted',V.p.el.muted);return}
   hold();
   if(k==='escape')closeDrawer();
-  else if(k==='arrowright'||k==='pagedown')go(idx+1);
-  else if(k==='arrowleft'||k==='pageup')go(idx-1);
+  else if(k==='arrowright'||k==='pagedown')DEFS[idx].type==='digital'?dgPost({t:'step',d:1}):go(idx+1);
+  else if(k==='arrowleft'||k==='pageup')DEFS[idx].type==='digital'?dgPost({t:'step',d:-1}):go(idx-1);
   else if(k==='home')go(0);
   else if(/^[1-6]$/.test(k)){go(DEFS.findIndex(d=>d.ch===+k-1))}
 });
