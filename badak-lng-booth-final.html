@@ -642,6 +642,9 @@ body.final .mk-tag{display:none}
 .tc-kpi:nth-child(3){border-top:1px solid var(--line)}
 .d-kpis .d-kpi:nth-child(3){border-left:0;padding-left:0}
 
+.app .flow3+.ab{margin-top:22px}
+.app .flow3 .st{padding:12px 18px}.app .flow3 .st b{font-size:21px}.app .flow3 .st span{font-size:15px}
+
 </style>
 </head>
 <body>
@@ -791,22 +794,41 @@ const CONFIG = {
      status: "live" (sudah berjalan) / "dev" (dalam pengembangan) · draft:true = tampilkan label CONTOH
      shots : daftar file screenshot, mis. ["ss/flowsight-1.png"] (kosong = mockup) */
   cats: { ops:'Operasi', scm:'Supply Chain', proc:'Procurement', ai:'Artificial Intelligence', data:'Data & Integrasi' },
-  /* Hanya data yang tercantum di materi (Pulau 4 / BSD-IT). Tambahkan screenshot asli di "shots" bila ada. */
+  /* before / after / benefits bertanda draft:true = DRAF SEMENTARA (label CONTOH) — mohon diperiksa & diedit tim BSD/IT,
+     lalu ubah draft:true menjadi false. Tambahkan screenshot asli di "shots" bila ada. */
   apps: [
     { id:'bright', name:'BRIGHT AI', cat:'ai', hex:['BRIGHT','AI'], icon:'chip',
       tagline:'Chatbot AI multifungsi yang membantu pekerja menyelesaikan pekerjaan teknis lebih cepat.',
-      flow:[{n:'Evaltek', d:'Evaluasi teknis'},{n:'Create TKI', d:'Penyusunan TKI'},{n:'TRA Converter', d:'Task Risk Assessment'}], shots:[] },
+      flow:[{n:'Evaltek', d:'Evaluasi teknis'},{n:'Create TKI', d:'Penyusunan TKI'},{n:'TRA Converter', d:'Task Risk Assessment'}], draft:true,
+      before:'Menyusun evaluasi teknis, TKI, dan analisis risiko dikerjakan manual dan memakan waktu.', after:'Pekerja cukup bertanya ke BRIGHT AI untuk mendapat draf evaluasi, TKI, dan TRA dalam hitungan menit.',
+      benefits:['Pekerjaan teknis selesai lebih cepat','Dokumen kerja tersusun lebih konsisten','Satu asisten AI untuk banyak kebutuhan'],
+      shots:[] },
     { id:'flowsight', name:'FlowSight', cat:'ops', status:'live', hex:['FlowSight'], icon:'chart',
-      tagline:'Pantau alur proses secara real-time dalam satu layar terpadu.', shots:[] },
+      tagline:'Pantau alur proses secara real-time dalam satu layar terpadu.', draft:true,
+      before:'Data tersebar di banyak sistem dan rekap laporan masih manual.', after:'Satu dashboard yang menampilkan kondisi aliran proses secara langsung.',
+      benefits:['Monitoring terpusat dan real-time','Peringatan dini saat terjadi anomali','Keputusan operasi lebih cepat'],
+      shots:[] },
     { id:'evendor', name:'eVendor', cat:'scm', status:'live', hex:['eVendor'], icon:'permit',
-      tagline:'Registrasi dan pengelolaan data vendor dalam satu portal.', shots:[] },
+      tagline:'Registrasi dan pengelolaan data vendor dalam satu portal.', draft:true,
+      before:'Pendaftaran vendor berbasis dokumen fisik dan verifikasi berulang.', after:'Vendor mendaftar, mengunggah dokumen, dan memantau status secara online.',
+      benefits:['Pendaftaran vendor secara online','Verifikasi dokumen lebih cepat','Database vendor selalu mutakhir'],
+      shots:[] },
     { id:'warehousepedia', name:'WarehousePedia', cat:'scm', status:'live', hex:['Warehouse','Pedia'], icon:'box',
-      tagline:'Platform digital untuk pengelolaan warehouse dan material.', shots:[] },
+      tagline:'Platform digital untuk pengelolaan warehouse dan material.', draft:true,
+      before:'Mencari material dan lokasi stok memakan waktu dan bergantung pada orang tertentu.', after:'Cari material, lihat foto, spesifikasi, dan lokasi rak dalam hitungan detik.',
+      benefits:['Pencarian material instan','Informasi stok dan lokasi akurat','Mengurangi pembelian ganda'],
+      shots:[] },
     { id:'eproc', name:'eProc · eCTR · ePNK', cat:'proc', status:'live', count:3, hex:['eProc · eCTR','ePNK'], ai:'Evaltek / BRIGHT', icon:'permit',
       tagline:'Ekosistem pengadaan digital yang terhubung dari proses pengadaan hingga kontrak.',
-      flow:[{n:'e-Proc', d:'Procurement'},{n:'eCTR', d:'Kontrak'},{n:'ePNK', d:'Pengadaan nilai kecil'}], shots:[] },
+      flow:[{n:'e-Proc', d:'Procurement'},{n:'eCTR', d:'Kontrak'},{n:'ePNK', d:'Pengadaan nilai kecil'}], draft:true,
+      before:'Proses pengadaan, kontrak, dan pengadaan nilai kecil berjalan terpisah dengan banyak dokumen kertas.', after:'Satu ekosistem digital dari pengadaan hingga kontrak, dengan evaluasi teknis dibantu AI.',
+      benefits:['Proses end-to-end terintegrasi','Evaluasi teknis dibantu AI Evaltek / BRIGHT','Jejak dokumen lengkap dan mudah diaudit'],
+      shots:[] },
     { id:'idx', name:'IDX Portal', cat:'data', status:'live', hex:['IDX Portal'], icon:'cloud',
-      tagline:'Portal pertukaran dan integrasi data lintas sistem perusahaan.', shots:[] }
+      tagline:'Portal pertukaran dan integrasi data lintas sistem perusahaan.', draft:true,
+      before:'Data antar aplikasi dipertukarkan manual lewat file dan email.', after:'Satu portal untuk mengakses dan berbagi data yang terintegrasi.',
+      benefits:['Data terintegrasi lintas sistem','Akses data lebih cepat dan aman','Mengurangi input data berulang'],
+      shots:[] }
   ],
 
   /* PROYEK STRATEGIS — dari "Materi Train-CD" (Running slides / flyer / x-banner) */
@@ -1346,6 +1368,9 @@ function hexSlide(attrs){
 
 function appSlide(attrs,a,i){
   const story=a.flow?`<div class="flow3 rv" style="--d:3">${a.flow.map((f,k)=>`${k?(a.cat==='ai'?'<div class="ar" style="width:14px"></div>':`<div class="ar">${ARR}</div>`):''}<div class="st"><b>${f.n}</b><span>${f.d}</span></div>`).join('')}</div>`:'';
+  const D=a.draft?' draft':'';
+  const ab=a.before?`<dl class="ab rv${D}" style="--d:4"><div><dt>Sebelumnya</dt><dd>${a.before}</dd></div><div><dt>Sekarang</dt><dd>${a.after}</dd></div></dl>`:'';
+  const ck=a.benefits?`<ul class="ckl">${a.benefits.map((b,k)=>`<li class="rv" style="--d:${5+k}">${OK}${b}</li>`).join('')}</ul>`:'';
   const vis=a.shots.length
     ?`<div class="win"><div class="wbar"><i></i><i></i><i></i></div><div class="view">${a.shots.map((s,k)=>`<div class="scr${k?'':' on'}"><img src="${s}" alt=""></div>`).join('')}</div></div>`
     :`<div class="appid"><div class="aico">${ico(a.icon)}</div><b>${a.name}</b><span>${CONFIG.cats[a.cat]}</span><small>Tanyakan demo langsung ke tim BSD / IT di booth</small></div>`;
@@ -1354,7 +1379,7 @@ function appSlide(attrs,a,i){
       <div class="meta rv"><span class="no">${pad(i+1)} / ${pad(apps.length)}</span>${catTag(a)}${stTag(a)}</div>
       <h2 class="rv ${a.name.length>12?'long':''}" style="--d:1">${a.name}</h2>
       <p class="tagline rv" style="--d:2">${a.tagline}</p>
-      ${story}
+      ${story}${ab}${ck}
     </div>
     <div class="rv" style="--d:2">${vis}</div></div></section>`;
 }
