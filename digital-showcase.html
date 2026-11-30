@@ -1235,10 +1235,10 @@ const CONFIG = {
       benefits:["Instant material search","Accurate stock and location information","Fewer duplicate purchases"],
       metric:{ value:30, suffix:" sec", label:"average time to find a material" }, shots:[] },
     { id:"eproc", name:"eProc · eCTR · ePNK", cat:"proc", status:"live", draft:false, custom:"ep", seconds:46, count:3, pin:[3,20.5,2], hex:["eProc · eCTR","ePNK"],
-      ai:"Evaltek AI / BRIGHT", pinLabel:"eProc · eCTR · ePNK + AI",
-      tagline:"A digital procurement ecosystem, now assisted by AI for technical bid evaluation.",
+      ai:"Contract analysis", aiShort:"Contract analysis", pinLabel:"eProc · eCTR · ePNK + AI",
+      tagline:"A digital procurement ecosystem, with AI that analyses contract documents.",
       flow:[{ n:"eProc", d:"Procurement of goods and services" },{ n:"eCTR", d:"Electronic contracts" },{ n:"ePNK", d:"Small-value purchasing" }],
-      benefits:["Integrated end-to-end process","AI-assisted technical evaluation with Evaltek / BRIGHT","Complete, audit-ready document trail"],
+      benefits:["Integrated end-to-end process","AI analysis of contract documents","Complete, audit-ready document trail"],
       metric:{ value:100, suffix:"%", label:"of procurement processes digitalized" }, shots:[] },
     { id:"idx", name:"IDX Portal", cat:"data", status:"live", draft:false, custom:"idx", seconds:54, pin:[44,14,3.5], hex:["IDX Portal"], ai:"Search & Summary",
       tagline:"Document management with AI search, AI summaries, and version control.",
@@ -1544,7 +1544,7 @@ const hexOf=(a,i)=>{const [x,y]=ringPos[i], L=a.hex||[a.name], st=a.status==='li
     <polygon class="bg" points="${hexPts(x,y,HR)}"/>
     <text class="no" x="${x}" y="${y-60}" text-anchor="middle">${pad(i+1)}</text>
     ${L.map((l,k)=>`<text class="nm" x="${x}" y="${y0+k*30}" text-anchor="middle">${l}</text>`).join('')}
-    ${a.ai?`<text class="ai" x="${x}" y="${y+46}" text-anchor="middle">+ AI · BRIGHT</text>`:''}
+    ${a.ai?`<text class="ai" x="${x}" y="${y+46}" text-anchor="middle">+ AI · ${a.aiShort||'BRIGHT'}</text>`:''}
     <text class="stt" x="${x}" y="${y+(a.ai?72:62)}" text-anchor="middle" fill="${st[1]}">${st[0]}</text>
   </g></g></g>`};
 const phHex=i=>{const [x,y]=ringPos[i];return `<g class="hx ph"><g class="in" style="--i:${i+1}"><polygon class="bg" points="${hexPts(x,y,HR)}"/>
@@ -1816,21 +1816,24 @@ function epSlide(a,i){
     ['ePNK','Small-value purchasing, such as office supplies',U('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>')]];
   const s1=`<div class="scn">${H('Chapter 1 · One ecosystem')}${C('Three connected applications run the <b>whole procurement journey</b>, using vendor data from eVendor.')}
     <div class="evsrc a pop" style="--t:.2s">eVendor<small>valid vendor data</small></div><span class="drop a fd" style="--t:.6s"></span>
-    <div class="eco">${apps3.map(([n,d,ic],k)=>`<div class="ecard a" style="--t:${(.5+k*.25).toFixed(2)}s"><div class="ic">${ic}</div><b>${n}</b><span>${d}</span><span class="aib a pop" style="--t:${(1.9+k*.3).toFixed(2)}s">✦ AI</span></div>`).join('')}</div>
+    <div class="eco">${apps3.map(([n,d,ic],k)=>`<div class="ecard a" style="--t:${(.5+k*.25).toFixed(2)}s"><div class="ic">${ic}</div><b>${n}</b><span>${d}</span>${k===1?`<span class="aib a pop" style="--t:${(1.9+k*.3).toFixed(2)}s">✦ AI</span>`:''}</div>`).join('')}</div>
     <span class="econ a fd" style="--t:1.3s;left:calc(90px + (100% - 180px - 180px)/3);top:230px"></span><span class="econ a fd" style="--t:1.5s;left:calc(90px + 2*(100% - 180px - 180px)/3 + 90px);top:230px"></span></div>`;
   /* 2 lampiran vendor */
   const atts=[['Technical offer','Without watermark and company name'],['Brochure','Without watermark and company name'],['Datasheet / STP / supporting letter','Without watermark and company name'],['Offer without price','No price and no director signature'],['Offer with price & director signature','Visible to the buyer only']];
   const s2=`<div class="scn">${H('Chapter 2 · Vendor bid attachments')}${C('Vendors upload <b>five bid attachments</b>. The priced offer is <b>locked for the buyer only</b>.')}
     <div class="att a fd"><h5>Bid attachments<span>RFQ Q15240 · Technical evaluation online</span></h5>
       ${atts.map(([b,s],k)=>`<div class="arow a ${k===4?'lock':''}" style="--t:${(.3+k*.4).toFixed(2)}s"><span class="no">${k===4?'🔒':k+1}</span><div><b>${b}</b><small>${s}</small></div><span class="st a fd" style="--t:${(.8+k*.4).toFixed(2)}s;color:${k===4?'#8a5300':'#1f6b3a'}">${k===4?'Buyer only':'✓ Uploaded'}</span></div>`).join('')}</div></div>`;
-  /* 3 AI menyamarkan identitas */
-  const det=[['N','Company name','Masked'],['W','Watermark','Removed'],['Rp','Bid price','Hidden'],['✍','Director signature','Hidden']];
-  const s3=`<div class="scn">${H('Chapter 3 · AI identity masking')}${C('<b>AI hides vendor identity</b> in every document, so evaluators stay objective.')}
-    ${docA(330,0,{scan:true,red:true})}
-    <span class="aichip a pop" style="--t:.4s;left:780px;top:10px">✦ AI scanning document…</span>
+  /* 3 AI menganalisis dokumen kontrak (hanya analisis, dokumen tidak diubah) */
+  const det=[['§','Scope & obligations','Summarised'],['⏱','Key dates & milestones','Extracted'],['Rp','Value & payment terms','Extracted'],['!','Clauses to review','Flagged']];
+  const CDOC=`<div class="doc a fd" style="--t:.1s;left:330px;top:0px"><div class="scan"></div><div class="lg"><i></i>SERVICE CONTRACT · CTR-0142</div>
+    <div class="ln" style="width:92%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:64%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:70%"></div>
+    <div class="pr"><span>Contract value</span><span>Rp 1.250.000.000</span></div><div class="ln" style="width:80%"></div><div class="ln" style="width:58%"></div><div class="sig">${SIG}<small>Authorised signatures</small></div></div>`;
+  const s3=`<div class="scn">${H('Chapter 3 · AI contract analysis')}${C('<b>AI reads the contract document</b> and summarises what matters. It only analyses — the document itself is never changed.')}
+    ${CDOC}
+    <span class="aichip a pop" style="--t:.4s;left:780px;top:10px">✦ AI analysing contract…</span>
     <div class="det" style="left:790px;top:80px">${det.map(([ic,b,s],k)=>`<div class="a" style="--t:${(2.2+k*.3).toFixed(2)}s"><i>${ic}</i><b>${b}</b><span>${s}</span></div>`).join('')}</div></div>`;
   /* 4 buyer memeriksa & mengganti */
-  const s4=`<div class="scn">${H('Chapter 4 · Buyer double-check')}${C('If identity still slips through, the <b>buyer re-uploads a clean version</b> that replaces the vendor file.')}
+  const s4=`<div class="scn">${H('Chapter 4 · Buyer double-check')}${C('If a vendor file still shows its identity, the <b>buyer re-uploads a clean version</b> that replaces it.')}
     ${docA(230,8,{flag:true,sc:.92})}
     <div class="swap a pop" style="--t:1.8s;left:760px">→</div>
     ${docA(880,8,{clean:true,sc:.92}).replace('--t:.1s','--t:2.1s')}
@@ -1859,7 +1862,7 @@ function epSlide(a,i){
   /* 7 penutup */
   const s7=`<div class="scn">${H('Chapter 7 · eProc · eCTR · ePNK')}${C('<b>Faster for buyers</b>, <b>objective for evaluators</b>, <b>transparent for vendors</b>.')}
     <div class="fin"><div><div class="w"><span class="g1 a" style="--t:.2s">Faster</span><i class="a pop" style="--t:.6s"></i><span class="g2 a" style="--t:.8s">Objective</span><i class="a pop" style="--t:1.2s"></i><span class="g3 a" style="--t:1.4s">On SLA</span></div>
-      <div class="tags a" style="--t:2s;justify-content:center;margin-top:30px;gap:12px"><span class="tag n" style="font-size:19px;padding:7px 16px">eProc</span><span class="tag n" style="font-size:19px;padding:7px 16px">eCTR</span><span class="tag n" style="font-size:19px;padding:7px 16px">ePNK</span><span class="tag k" style="font-size:19px;padding:7px 16px">✦ AI identity masking</span><span class="tag k" style="font-size:19px;padding:7px 16px">Evaltek AI / BRIGHT</span></div></div></div></div>`;
+      <div class="tags a" style="--t:2s;justify-content:center;margin-top:30px;gap:12px"><span class="tag n" style="font-size:19px;padding:7px 16px">eProc</span><span class="tag n" style="font-size:19px;padding:7px 16px">eCTR</span><span class="tag n" style="font-size:19px;padding:7px 16px">ePNK</span><span class="tag k" style="font-size:19px;padding:7px 16px">✦ AI contract analysis</span></div></div></div></div>`;
   const N=7;
   return `<section class="slide" data-type="app" data-scenes="${N}"><div style="position:relative;height:100%">
     <div class="evh rv" style="--d:0"><h2>${a.name}</h2>${catTag(a)}${stTag(a)}
@@ -1957,14 +1960,14 @@ const SHIM=i=>`<svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice"><r
 const DROP=`<svg width="20" height="22" viewBox="0 0 24 26"><path d="M12 1C9 7 4 11 4 17a8 8 0 0 0 16 0C20 11 15 7 12 1z" fill="#2d6a8f"/><path d="M14 6c2 4 5 6 5 11a7 7 0 0 1-9 6.7c4-1 6-4 6-7.7 0-3.6-2-6-2-10z" fill="#d1232a"/></svg>`;
 const CURSOR=`<svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.6L9.6 21z" fill="#fff" stroke="#1f2633" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 const SEARCH=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`;
-const nav=(tabs,login)=>`<div class="wp-nav"><span class="lg">${DROP}Warehousepedia</span>${tabs.map(([l,on])=>`<span class="tb${on?' on':''}">${l}</span>`).join('')}${login?'<span class="lo">Login</span>':'<span class="av"></span>'}</div>`;
+const nav=(tabs,login)=>`<div class="wp-nav"><span class="lg">${DROP}Warehousepedia</span>${tabs.map(([l,on])=>`<span class="tb${on?' on':''}">${l}</span>`).join('')}<span class="av"></span></div>`;
 const DESC='PIPE, SEAMLESS; 3IN, L 20FT, WG 7.58LB/FT, SCH 40S, BE, SS; ASTM A312 GR TP304/304L';
 function whSlide(a,i){
   const U=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">`;
   const steps=[['The problem','Rack tags only show a code. Stock and specs had to be checked in Oracle on a laptop.'],
     ['Scan the rack QR','Officers scan the QR label with a phone or tablet and see the item instantly.'],
-    ['Public catalog','Anyone can search the catalog via internet and see photos and specs before requesting.'],
-    ['Log in for full detail','Signed-in users see item specifics, stock per warehouse, and purchase history.'],
+    ['Search the catalog','Signed-in users search the catalog on the company intranet, with photos and specs.'],
+    ['Full item detail','Item specifics, stock per warehouse, and purchase history in one place.'],
     ['Warehouse dashboard','Officers monitor inventory, service level, and stock movement at a glance.']];
   /* adegan 1: masalah */
   const rackBoxes=[[30,150,90,70],[130,160,70,60],[220,140,100,80],[30,300,110,70],[150,290,80,80],[245,310,80,60],[30,450,80,70],[120,440,110,80],[240,455,90,65]];
@@ -2000,7 +2003,7 @@ function whSlide(a,i){
           <div class="wp-f"><small>Stock code</small><b class="bl">000000064394</b></div><div class="wp-f"><small>Class</small><b>065</b></div>
           <div class="wp-f"><small>Movement</small><b class="mv">SLOW MOVING</b></div><div class="wp-f"><small>Stock on hand</small><b class="bl">140</b></div></div></div></div></div></div></div>`;
   /* adegan 3: katalog publik */
-  const s3=`<div class="scn"><span class="wbadge g a fd">Public · via internet · no login</span>
+  const s3=`<div class="scn"><span class="wbadge g a fd">Intranet only · login required</span>
     <div class="lap a fd"><div class="lscr"><div class="vw">${nav([['Item Catalog',1]],true)}
       <div class="wp-body"><div class="wp-sr"><div class="wp-in">${SEARCH}<span class="tx" data-typed="SHIM AISI 302/304" data-at="300" data-sp="55"></span></div><span class="wp-btn">Search</span><span class="wp-btn">Scan QR</span></div>
         <div class="wp-grid">${Array.from({length:10},(_,k)=>`<div class="wp-card a" style="--t:${(1.4+k*.07).toFixed(2)}s"><div class="ph">${SHIM(k)}</div><div class="cd">0000006${21850+k*8}</div><div class="ds">SHIM AISI 302/303/304/305/384 USED ON H1-G-1A AMINE PUMPS</div><div class="vd">View Details</div></div>`).join('')}</div></div>
